@@ -1,6 +1,5 @@
 namespace Backend;
 
-// Builds and improves a valid pickup-and-delivery route.
 public class RoutePlanner
 {
     private readonly Graph<string> _city;
@@ -62,7 +61,6 @@ public class RoutePlanner
         List<Stop> bestRoute = BuildGreedyRoute();
         double bestDistance = TotalDistance(bestRoute);
 
-        // Try relocating each package under multiple fixed random seeds.
         int[] seeds = { 10, 25, 42, 99, 2026 };
         foreach (int seed in seeds)
         {

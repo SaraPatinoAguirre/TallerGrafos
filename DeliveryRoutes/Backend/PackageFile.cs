@@ -1,6 +1,5 @@
 namespace Backend;
 
-// Loads and validates pickup and delivery tasks from a plain text file.
 public static class PackageFile
 {
     public static List<Package> Load(string path, Graph<string> city)
@@ -19,7 +18,6 @@ public static class PackageFile
             int lineNumber = i + 1;
             string line = lines[i].Trim();
 
-            // Skip blank lines and comment lines.
             if (string.IsNullOrWhiteSpace(line) || line.StartsWith('#'))
             {
                 continue;

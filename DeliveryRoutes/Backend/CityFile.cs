@@ -2,7 +2,6 @@ using System.Globalization;
 
 namespace Backend;
 
-// Loads and validates city streets from a plain text file.
 public static class CityFile
 {
     public static Graph<string> Load(string path, out int streetCount, out int oneWayCount)
@@ -24,7 +23,6 @@ public static class CityFile
             int lineNumber = i + 1;
             string line = lines[i].Trim();
 
-            // Skip blank lines and comment lines.
             if (string.IsNullOrWhiteSpace(line) || line.StartsWith('#'))
             {
                 continue;
@@ -56,7 +54,6 @@ public static class CityFile
                 throw new FormatException($"Line {lineNumber}: invalid direction '{parts[3].Trim()}'.");
             }
 
-            // Normalize pair order so (A, B) and (B, A) are detected as the same street.
             string a = string.CompareOrdinal(from, to) <= 0 ? from : to;
             string b = string.CompareOrdinal(from, to) <= 0 ? to : from;
             string streetKey = $"{a}--{b}";

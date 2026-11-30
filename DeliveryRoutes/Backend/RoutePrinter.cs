@@ -1,6 +1,5 @@
 namespace Backend;
 
-// Prints the planned route step by step in a readable format.
 public static class RoutePrinter
 {
     public static void Print(
@@ -15,7 +14,6 @@ public static class RoutePrinter
         Console.WriteLine($"Posicion inicial: {start}");
         Console.WriteLine($"Paquetes: {packageCount} Ubicaciones: {locationCount} Calles: {streetCount} ({oneWayCount} de un solo sentido)");
 
-        // Group consecutive stops at the same location.
         var stopsByPlace = new List<List<Stop>>();
         foreach (var stop in route)
         {

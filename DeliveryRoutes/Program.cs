@@ -1,6 +1,5 @@
 ﻿using Backend;
 
-// Reads command-line arguments or asks for input interactively.
 string cityPath;
 string packagesPath;
 string startLocation;

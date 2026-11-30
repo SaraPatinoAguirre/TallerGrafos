@@ -1,6 +1,5 @@
 namespace Backend;
 
-// Computes shortest distances and paths using Dijkstra's algorithm.
 public class ShortestPaths
 {
     private readonly Graph<string> _graph;

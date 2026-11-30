@@ -1,6 +1,5 @@
 namespace Backend;
 
-// Represents a directed edge with a destination vertex and weight in meters.
 public class Edge
 {
     public string To { get; set; }

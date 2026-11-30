@@ -1,6 +1,5 @@
 namespace Backend;
 
-// Directed weighted graph implemented with an adjacency list.
 public class Graph<T> where T : notnull
 {
     private readonly Dictionary<T, List<(T To, double Weight)>> _adjacency = new();
