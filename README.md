@@ -117,4 +117,21 @@ Todos los paquetes fueron recogidos y entregados.
 Recorrido total: 37.01 km
 
 
+Salida mini:
+Posicion inicial: A
+Paquetes: 3 Ubicaciones: 7 Calles: 7 (1 de un solo sentido)
+1. Ir de A a E (550 m): recoger paquete 2.
+Camino: A -> B -> E
+2. Ir de E a C (350 m): recoger paquete 1.
+Camino: E -> B -> C
+3. Ir de C a D (200 m): entregar paquete 2.
+Camino: C -> D
+4. Ir de D a G (520 m): entregar paquete 1 y recoger paquete 3.
+Camino: D -> F -> G
+5. Ir de G a A (820 m): entregar paquete 3.
+Camino: G -> F -> E -> B -> A
+Todos los paquetes fueron recogidos y entregados.
+Recorrido total: 2.44 km
+
+
 
