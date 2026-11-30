@@ -110,7 +110,7 @@ public class RoutePlanner
         return bestRoute;
     }
 
-    private List<Stop> BuildGreedyRoute()
+   private List<Stop> BuildGreedyRoute()
     {
         var route = new List<Stop>();
         var pickedUp = new HashSet<int>();
@@ -121,25 +121,33 @@ public class RoutePlanner
         while (route.Count < totalStops)
         {
             Stop? nextStop = null;
-            double minDist = double.PositiveInfinity;
+            double bestScore = double.NegativeInfinity;
 
             foreach (var pkg in _packages)
             {
                 if (!pickedUp.Contains(pkg.Id))
                 {
-                    double d = _paths.Distance(current, pkg.Pickup);
-                    if (d < minDist)
+                    // Prioritize pickups whose locations are farther from the start point.
+                    double distFromCurrent = _paths.Distance(current, pkg.Pickup);
+                    double distFromStart = _paths.Distance(_start, pkg.Pickup);
+                    double score = distFromStart - (distFromCurrent * 0.5);
+
+                    if (score > bestScore)
                     {
-                        minDist = d;
+                        bestScore = score;
                         nextStop = new Stop(pkg.Pickup, StopKind.Pickup, pkg.Id);
                     }
                 }
                 else if (!delivered.Contains(pkg.Id))
                 {
-                    double d = _paths.Distance(current, pkg.Delivery);
-                    if (d < minDist)
+                    // Prioritize deliveries farther from start so the last deliveries stay closer to start.
+                    double distFromCurrent = _paths.Distance(current, pkg.Delivery);
+                    double distFromStart = _paths.Distance(_start, pkg.Delivery);
+                    double score = distFromStart - (distFromCurrent * 0.5);
+
+                    if (score > bestScore)
                     {
-                        minDist = d;
+                        bestScore = score;
                         nextStop = new Stop(pkg.Delivery, StopKind.Delivery, pkg.Id);
                     }
                 }
@@ -165,7 +173,7 @@ public class RoutePlanner
 
         return route;
     }
-
+    
     public double SegmentDistance(string from, string to)
     {
         return _paths.Distance(from, to);
